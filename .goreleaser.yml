@@ -58,24 +58,4 @@ brews:
     test: |
       system "#{bin}/cliamp --version"
 
-aurs:
-  - name: cliamp-bin
-    ids: [cliamp]
-    homepage: "https://github.com/bjarneo/cliamp"
-    description: "Retro terminal music player inspired by Winamp 2.x"
-    maintainers:
-      - "bjarneo <maintainer@example.com>"
-    license: MIT
-    private_key: "{{ .Env.AUR_KEY }}"
-    git_url: "ssh://aur@aur.archlinux.org/cliamp-bin.git"
-    skip_upload: auto
-    provides:
-      - cliamp
-    conflicts:
-      - cliamp
-    depends:
-      - alsa-lib
-    package: |-
-      install -Dm755 ./cliamp "${pkgdir}/usr/bin/cliamp"
-      install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/cliamp/LICENSE"
-      install -Dm644 ./README.md "${pkgdir}/usr/share/doc/cliamp/README.md"
+# AUR is handled separately by .github/workflows/aur.yml (source-based package)

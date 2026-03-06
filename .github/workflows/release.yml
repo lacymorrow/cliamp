@@ -109,12 +109,20 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Compute GoReleaser skip flags
+        id: flags
+        run: |
+          SKIP=""
+          [ -z "$BREW_TOKEN" ] && SKIP="$SKIP --skip=homebrew"
+          echo "extra=${SKIP}" >> "$GITHUB_OUTPUT"
+        env:
+          BREW_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
       - name: Release with GoReleaser
         uses: goreleaser/goreleaser-action@v6
         with:
           version: latest
-          args: release --skip=build
+          args: release --skip=build ${{ steps.flags.outputs.extra }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          AUR_KEY: ${{ secrets.AUR_KEY }}
